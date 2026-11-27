@@ -28,7 +28,9 @@
           <ul class="nav-list">
             <li class="nav-item"><a href="#inicio">Inicio</a></li>
             <li class="nav-item"><a href="#como-funciona">Como Funciona</a></li>
+            <li class="nav-item"><a href="#baixar">Baixar</a></li>
             <li class="nav-item"><a href="#sobre">Sobre</a></li>
+            <li class="nav-item"><a href="docs.html">Documentos</a></li>
           </ul>
         </nav>
       </div>
@@ -50,13 +52,13 @@
             </div>
             <div class="hero-actions">
               <div class="hero-ctas">
-                <a href="#" class="btn btn-primary">Baixar aplicativo</a>
-                <a href="#" class="btn btn-secondary">Pedir a joia</a>
+                <a href="downloads/ProtectHer.apk" class="btn btn-primary" download>Baixar aplicativo</a>
+                <span class="btn btn-secondary btn-disabled" aria-disabled="true">Joia em breve</span>
               </div>
               <div class="hero-qr">
                 <img src="img/qrcode.png" alt="QR code" class="qr-image" />
                 <p class="qr-text">
-                  Ou escaneie para baixar o app em seu celular
+                  Ou escaneie para baixar o app em seu celular (iOS em breve)
                 </p>
               </div>
             </div>
@@ -114,6 +116,35 @@
               </div>
             </article>
           </div>
+        </div>
+      </section>
+
+      <section id="baixar" class="baixar">
+        <div class="container">
+          <header class="section-header">
+            <h2 class="section-titulo">Baixe o ProtecHer</h2>
+            <p class="section-subtitulo">Disponível agora para Android</p>
+          </header>
+          <div class="baixar-cards">
+            <article class="baixar-card">
+              <h3>Android</h3>
+              <p>Baixe o APK e instale no seu celular. Pode ser necessário permitir a instalação de apps de fontes externas.</p>
+              <a href="downloads/ProtectHer.apk" class="btn btn-primary" download>Baixar APK (32 MB)</a>
+            </article>
+            <article class="baixar-card baixar-card-soon">
+              <span class="badge-soon">Em breve</span>
+              <h3>iOS</h3>
+              <p>A versão para iPhone está em desenvolvimento.</p>
+              <span class="btn btn-secondary btn-disabled" aria-disabled="true">Em breve</span>
+            </article>
+            <article class="baixar-card baixar-card-soon">
+              <span class="badge-soon">Em breve</span>
+              <h3>A joia</h3>
+              <p>O acessório inteligente ainda não está disponível para pedido.</p>
+              <span class="btn btn-secondary btn-disabled" aria-disabled="true">Joia em breve</span>
+            </article>
+          </div>
+          <p class="baixar-docs">Quer saber mais? Veja o <a href="docs.html">pitch e o artigo do projeto</a>.</p>
         </div>
       </section>
 
@@ -179,6 +210,7 @@
           <a href="desenvolvedores.html" class="footer-link"
             >Conheça os desenvolvedores</a
           >
+          <a href="docs.html" class="footer-link">Documentos</a>
         </div>
       </div>
     </footer>

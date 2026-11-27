@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ProtecHer | Documentos</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="icon" type="image/x-icon" href="img/favicon.ico" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="logo" href="index.html" aria-label="Ir para a página inicial">
+          <img src="img/ProtecHerLogotipo.png" alt="ProtecHer logo" />
+        </a>
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-label="Abrir menu de navegação"
+          aria-expanded="false"
+          aria-controls="main-nav"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        <nav class="main-nav" id="main-nav" aria-label="Navegação principal">
+          <ul class="nav-list">
+            <li class="nav-item"><a href="index.html#inicio">Inicio</a></li>
+            <li class="nav-item"><a href="index.html#como-funciona">Como Funciona</a></li>
+            <li class="nav-item"><a href="index.html#baixar">Baixar</a></li>
+            <li class="nav-item"><a href="index.html#sobre">Sobre</a></li>
+            <li class="nav-item"><a href="docs.html" aria-current="page">Documentos</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="docs">
+        <div class="container">
+          <header class="section-header">
+            <h1 class="section-titulo">Documentos do projeto</h1>
+            <p class="section-subtitulo">Material de apresentação e artigo técnico do ProtecHer</p>
+          </header>
+          <div class="baixar-cards docs-cards">
+            <article class="baixar-card">
+              <h3>Pitch do projeto</h3>
+              <p>Apresentação (PowerPoint, 9 slides) com a proposta, o problema e a solução ProtecHer.</p>
+              <a href="downloads/ProtectHer_Pitch.pptx" class="btn btn-primary" download>Baixar pitch (.pptx, 18 MB)</a>
+            </article>
+            <article class="baixar-card">
+              <h3>Artigo científico</h3>
+              <p>ProtectHer: joia inteligente e plataforma digital para alertas discretos de emergência e análise de ocorrências.</p>
+              <a href="downloads/ProtectHer_Artigo.docx" class="btn btn-primary" download>Baixar artigo (.docx, 5 MB)</a>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <a
+          class="footer-logo"
+          href="index.html"
+          aria-label="Ir para a página inicial"
+        >
+          <img src="img/ProtecHerLogotipo.png" alt="ProtecHer logo" />
+        </a>
+        <div class="footer-text">Projeto interdisciplinar 4º DSM</div>
+        <div class="footer-links">
+          <a href="desenvolvedores.html" class="footer-link"
+            >Conheça os desenvolvedores</a
+          >
+          <a href="docs.html" class="footer-link">Documentos</a>
+        </div>
+      </div>
+    </footer>
+    <script src="script.js"></script>
+  </body>
+</html>

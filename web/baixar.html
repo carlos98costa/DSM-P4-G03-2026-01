@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ProtecHer | Baixar aplicativo</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="icon" type="image/x-icon" href="img/favicon.ico" />
+  </head>
+  <body>
+    <main>
+      <section class="baixar">
+        <div class="container">
+          <article class="baixar-card baixar-redirect">
+            <img src="img/ProtecHerLogotipo.png" alt="ProtecHer logo" width="160" />
+            <h1 id="titulo">Baixando o ProtecHer…</h1>
+            <p id="texto">
+              Se o download não começar sozinho, toque no botão abaixo.
+            </p>
+            <a
+              id="apk"
+              href="downloads/ProtectHer.apk"
+              class="btn btn-primary"
+              download
+              >Baixar APK (Android)</a
+            >
+            <a href="index.html" class="baixar-voltar">Voltar ao site</a>
+          </article>
+        </div>
+      </section>
+    </main>
+    <script>
+      (() => {
+        const ua = navigator.userAgent || "";
+        const isIOS =
+          /iPad|iPhone|iPod/.test(ua) ||
+          (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+        if (isIOS) {
+          document.getElementById("titulo").textContent =
+            "iOS em breve";
+          document.getElementById("texto").textContent =
+            "A versão para iPhone ainda está em desenvolvimento. Em breve você poderá usar o ProtecHer no iOS.";
+          const btn = document.getElementById("apk");
+          btn.textContent = "iOS em breve";
+          btn.removeAttribute("href");
+          btn.removeAttribute("download");
+          btn.className = "btn btn-secondary btn-disabled";
+          return;
+        }
+        if (/Android/i.test(ua)) {
+          window.location.replace("downloads/ProtectHer.apk");
+        } else {
+          document.getElementById("texto").textContent =
+            "O aplicativo está disponível para Android. Abra este link no seu celular Android ou baixe o APK abaixo. Para iOS, em breve.";
+        }
+      })();
+    </script>
+  </body>
+</html>
