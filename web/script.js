@@ -16,9 +16,9 @@
       ? window.matchMedia("(max-width: 1024px)")
       : null;
 
-    if (reduceMotionQuery?.matches) {
-      return;
-    }
+    // "Reduzir movimento" desliga só as animações (reveal e parallax);
+    // menu, cabeçalho e navegação ativa continuam funcionando.
+    const reduceMotion = !!reduceMotionQuery?.matches;
 
     const selectors = [
       ".hero-titulo",
@@ -37,26 +37,28 @@
       ".footer-inner",
     ];
 
-    for (const sel of selectors) {
-      for (const el of safeQuery(sel)) {
-        el.classList.add("reveal");
-      }
-    }
-
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("show");
-            io.unobserve(entry.target);
-          }
+    if (!reduceMotion) {
+      for (const sel of selectors) {
+        for (const el of safeQuery(sel)) {
+          el.classList.add("reveal");
         }
-      },
-      { threshold: 0.12 },
-    );
+      }
 
-    for (const el of safeQuery(".reveal")) {
-      io.observe(el);
+      const io = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("show");
+              io.unobserve(entry.target);
+            }
+          }
+        },
+        { threshold: 0.12 },
+      );
+
+      for (const el of safeQuery(".reveal")) {
+        io.observe(el);
+      }
     }
 
     const header = document.querySelector(".site-header");
@@ -122,7 +124,7 @@
 
     const heroMedia = document.querySelector(".hero-media");
     function onParallax() {
-      if (!heroMedia) return;
+      if (!heroMedia || reduceMotion) return;
       if (narrowScreenQuery?.matches) {
         heroMedia.style.transform = "";
         return;
