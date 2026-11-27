@@ -268,3 +268,32 @@
     }
   });
 })();
+
+// Modo palco (?palco): sair com Esc/botão, F para tela cheia
+(() => {
+  const root = document.documentElement;
+  const palco = document.getElementById("palco");
+  if (!palco) return;
+
+  function exitPalco() {
+    root.classList.remove("palco-on");
+    const url = new URL(location.href);
+    url.searchParams.delete("palco");
+    history.replaceState(null, "", url.pathname + url.search + url.hash);
+    if (document.fullscreenElement) document.exitFullscreen?.();
+  }
+
+  document
+    .querySelector("[data-palco-exit]")
+    ?.addEventListener("click", exitPalco);
+
+  document.addEventListener("keydown", (e) => {
+    if (!root.classList.contains("palco-on")) return;
+    if (e.key === "Escape") {
+      exitPalco();
+    } else if (e.key === "f" || e.key === "F") {
+      if (document.fullscreenElement) document.exitFullscreen?.();
+      else root.requestFullscreen?.().catch(() => {});
+    }
+  });
+})();

@@ -6,8 +6,28 @@
     <title>ProtecHer</title>
     <link rel="stylesheet" href="styles.css" />
     <link rel="icon" type="image/x-icon" href="img/favicon.ico" />
+    <script>
+      // Modo palco (?palco): marca a página antes da primeira pintura, sem "flash"
+      if (/[?&]palco(=|&|$)/.test(location.search))
+        document.documentElement.classList.add("palco-on");
+    </script>
   </head>
   <body>
+    <div class="palco" id="palco" aria-label="Modo palco: QR code para baixar o aplicativo">
+      <button type="button" class="palco-exit" data-palco-exit>Sair do modo palco (Esc)</button>
+      <div class="palco-inner">
+        <img class="palco-logo" src="img/ProtecHerLogotipo.png" alt="ProtecHer" />
+        <h2 class="palco-titulo">Baixe o ProtecHer agora</h2>
+        <p class="palco-sub">Aponte a câmera do seu celular para o código</p>
+        <div class="palco-qr">
+          <span class="palco-ring" aria-hidden="true"></span>
+          <span class="palco-ring palco-ring-2" aria-hidden="true"></span>
+          <img src="img/qrcode.svg" alt="QR code para baixar o aplicativo ProtecHer" />
+        </div>
+        <p class="palco-url">protecther-landing.vercel.app</p>
+        <p class="palco-nota">Disponível para Android &middot; iOS em breve</p>
+      </div>
+    </div>
     <header class="site-header">
       <div class="container header-inner">
         <a class="logo" href="index.html" aria-label="Ir para a página inicial">
