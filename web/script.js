@@ -190,19 +190,19 @@
     function setStep(n) {
       demo.dataset.step = String(n);
       if (caption) caption.textContent = captions[n];
-      stepItems.forEach((li) => {
+      for (const li of stepItems) {
         const s = Number(li.dataset.s);
         li.classList.toggle("done", s < n);
         li.classList.toggle("current", s === n);
-      });
+      }
       if (chip) chip.textContent = n >= 4 ? "Ao vivo" : "Localização enviada";
     }
 
     function tapSequence() {
-      taps.forEach((d) => d.classList.remove("on"));
-      [100, 700, 1300].forEach((ms, i) =>
-        later(() => taps[i]?.classList.add("on"), ms),
-      );
+      for (const d of taps) d.classList.remove("on");
+      [100, 700, 1300].forEach((ms, i) => {
+        later(() => taps[i]?.classList.add("on"), ms);
+      });
     }
 
     function track(duration) {
@@ -214,7 +214,7 @@
       const start = performance.now();
       const tick = (now) => {
         const t = Math.min((now - start) / duration, 1);
-        const eased = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+        const eased = t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2;
         placePin(eased);
         if (t < 1) raf = requestAnimationFrame(tick);
       };
@@ -225,7 +225,7 @@
       timers.forEach(clearTimeout);
       timers = [];
       cancelAnimationFrame(raf);
-      taps.forEach((d) => d.classList.remove("on"));
+      for (const d of taps) d.classList.remove("on");
       placePin(0);
       setStep(0);
     }
@@ -297,5 +297,60 @@
       if (document.fullscreenElement) document.exitFullscreen?.();
       else root.requestFullscreen?.().catch(() => {});
     }
+  });
+})();
+
+// Hero vivo: título palavra a palavra e inclinação suave seguindo o mouse
+(() => {
+  document.addEventListener("DOMContentLoaded", () => {
+    const reduce = !!window.matchMedia?.("(prefers-reduced-motion: reduce)")
+      .matches;
+    const forced = new URLSearchParams(location.search).has("animar");
+    if (forced) document.documentElement.classList.add("force-motion");
+    if (reduce && !forced) return;
+
+    const title = document.querySelector(".hero-titulo");
+    if (title && !title.querySelector(".w")) {
+      const text = title.textContent.trim();
+      title.setAttribute("aria-label", text);
+      title.textContent = "";
+      text.split(/\s+/).forEach((word, i) => {
+        const span = document.createElement("span");
+        span.className = "w";
+        span.setAttribute("aria-hidden", "true");
+        span.style.setProperty("--i", String(i));
+        span.textContent = word;
+        title.appendChild(span);
+        title.appendChild(document.createTextNode(" "));
+      });
+    }
+
+    const tilt = document.querySelector("[data-hero-tilt]");
+    const fine = window.matchMedia?.(
+      "(hover: hover) and (pointer: fine)",
+    ).matches;
+    if (!tilt || !fine) return;
+
+    const hero = tilt.closest(".hero") || tilt;
+    let frame = 0;
+    hero.addEventListener("mousemove", (e) => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const r = tilt.getBoundingClientRect();
+        const px = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+        const py = Math.max(0, Math.min(1, (e.clientY - r.top) / r.height));
+        tilt.style.setProperty("--rx", `${((px - 0.5) * 7).toFixed(2)}deg`);
+        tilt.style.setProperty("--ry", `${((0.5 - py) * 5).toFixed(2)}deg`);
+        tilt.style.setProperty("--gx", `${(px * 100).toFixed(1)}%`);
+        tilt.style.setProperty("--gy", `${(py * 100).toFixed(1)}%`);
+        tilt.classList.add("is-active");
+      });
+    });
+    hero.addEventListener("mouseleave", () => {
+      cancelAnimationFrame(frame);
+      tilt.style.setProperty("--rx", "0deg");
+      tilt.style.setProperty("--ry", "0deg");
+      tilt.classList.remove("is-active");
+    });
   });
 })();

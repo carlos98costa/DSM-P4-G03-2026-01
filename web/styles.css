@@ -1476,3 +1476,142 @@ html.palco-on .palco {
     animation: none !important;
   }
 }
+
+/* Hero vivo: pulso na joia, brilhos, inclinação com o mouse e título palavra a palavra */
+.hero-photo {
+  width: min(100%, 540px);
+  margin: 22px 0;
+  animation: floatY 6s ease-in-out infinite;
+}
+.hero-tilt {
+  position: relative;
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: 0 26px 56px rgba(181, 130, 138, 0.28);
+  transform: perspective(900px) rotateX(var(--ry, 0deg)) rotateY(var(--rx, 0deg));
+  transition: transform 260ms ease-out;
+  will-change: transform;
+}
+.hero-media .hero-tilt img {
+  width: 100%;
+  animation: none;
+  transition: none;
+}
+.hero-media:hover .hero-tilt img {
+  transform: none;
+}
+.hero-pulse {
+  /* centro do coração da joia; o tamanho acompanha a largura da foto */
+  position: absolute;
+  left: 29.7%;
+  top: 60.3%;
+  width: 14%;
+  aspect-ratio: 1;
+  margin: -7% 0 0 -7%;
+  pointer-events: none;
+}
+.hero-pulse i {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 0 18px rgba(255, 190, 205, 0.85), inset 0 0 14px rgba(255, 190, 205, 0.6);
+  opacity: 0;
+  animation: hero-pulse 3.2s ease-out infinite;
+}
+.hero-pulse i:nth-child(2) {
+  animation-delay: 1.6s;
+}
+.hero-glint {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: 22px;
+  height: 22px;
+  margin: -11px 0 0 -11px;
+  pointer-events: none;
+  background:
+    radial-gradient(circle, #fff 0 12%, transparent 40%),
+    linear-gradient(90deg, transparent 44%, rgba(255, 255, 255, 0.95) 50%, transparent 56%),
+    linear-gradient(0deg, transparent 44%, rgba(255, 255, 255, 0.95) 50%, transparent 56%);
+  opacity: 0;
+  transform: scale(0.3) rotate(0deg);
+  animation: hero-glint 3.6s ease-in-out infinite;
+  animation-delay: var(--d, 0s);
+}
+.hero-glare {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at var(--gx, 50%) var(--gy, 30%),
+    rgba(255, 255, 255, 0.28),
+    transparent 55%
+  );
+  opacity: 0;
+  transition: opacity 300ms;
+}
+.hero-tilt.is-active .hero-glare {
+  opacity: 1;
+}
+
+.hero-titulo .w {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(0.5em);
+  animation: hero-word 700ms cubic-bezier(0.2, 0.9, 0.2, 1) forwards;
+  animation-delay: calc(120ms + var(--i) * 90ms);
+}
+
+@keyframes hero-pulse {
+  0% { transform: scale(0.35); opacity: 0.9; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+@keyframes hero-glint {
+  0%, 55%, 100% { opacity: 0; transform: scale(0.3) rotate(0deg); }
+  70% { opacity: 1; transform: scale(1) rotate(45deg); }
+  85% { opacity: 0; transform: scale(0.5) rotate(90deg); }
+}
+@keyframes hero-word {
+  to { opacity: 1; transform: none; }
+}
+
+@media (max-width: 768px) {
+  .hero-photo {
+    width: min(100%, 460px);
+    margin: 12px 0 0;
+  }
+  .hero-tilt {
+    border-radius: 22px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-photo,
+  .hero-pulse i,
+  .hero-glint,
+  .hero-titulo .w {
+    animation: none !important;
+  }
+  .hero-pulse,
+  .hero-glint,
+  .hero-glare {
+    display: none;
+  }
+  .hero-titulo .w {
+    opacity: 1;
+    transform: none;
+  }
+  .hero-tilt {
+    transition: none;
+  }
+}
+
+html.force-motion .hero-photo { animation: floatY 6s ease-in-out infinite !important; }
+html.force-motion .hero-pulse,
+html.force-motion .hero-glint,
+html.force-motion .hero-glare { display: block; }
+html.force-motion .hero-pulse i { animation: hero-pulse 3.2s ease-out infinite !important; }
+html.force-motion .hero-pulse i:nth-child(2) { animation-delay: 1.6s !important; }
+html.force-motion .hero-glint { animation: hero-glint 3.6s ease-in-out infinite !important; animation-delay: var(--d, 0s) !important; }
+html.force-motion .hero-titulo .w { animation: hero-word 700ms cubic-bezier(0.2, 0.9, 0.2, 1) forwards !important; animation-delay: calc(120ms + var(--i) * 90ms) !important; opacity: 0; transform: translateY(0.5em); }
