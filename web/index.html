@@ -27,6 +27,7 @@
         <nav class="main-nav" id="main-nav" aria-label="Navegação principal">
           <ul class="nav-list">
             <li class="nav-item"><a href="#inicio">Inicio</a></li>
+            <li class="nav-item"><a href="#demo">Demo</a></li>
             <li class="nav-item"><a href="#como-funciona">Como Funciona</a></li>
             <li class="nav-item"><a href="#baixar">Baixar</a></li>
             <li class="nav-item"><a href="#sobre">Sobre</a></li>
@@ -66,6 +67,109 @@
         </div>
       </section>
 
+      <section id="demo" class="demo-section">
+        <div class="container">
+          <header class="section-header">
+            <h2 class="section-titulo">Veja em ação</h2>
+            <p class="section-subtitulo">
+              Do toque na joia ao acompanhamento em tempo real, em segundos
+            </p>
+          </header>
+          <div class="demo" data-demo data-step="0">
+            <div class="demo-stage">
+              <div class="demo-jewel" aria-hidden="true">
+                <div class="jewel-waves"><i></i><i></i><i></i></div>
+                <svg class="jewel-svg" viewBox="0 0 120 150" role="img" aria-label="Joia ProtecHer">
+                  <defs>
+                    <linearGradient id="dj-cord" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="70">
+                      <stop offset="0" stop-color="#e3b0b8" stop-opacity="0" />
+                      <stop offset="0.5" stop-color="#e3b0b8" stop-opacity="1" />
+                    </linearGradient>
+                    <linearGradient id="dj-gold" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0" stop-color="#fbe3e6" />
+                      <stop offset="0.55" stop-color="#e9a9b3" />
+                      <stop offset="1" stop-color="#c9707f" />
+                    </linearGradient>
+                    <radialGradient id="dj-gem" cx="0.35" cy="0.3" r="0.8">
+                      <stop offset="0" stop-color="#ffffff" />
+                      <stop offset="0.5" stop-color="#f6c9d0" />
+                      <stop offset="1" stop-color="#d98895" />
+                    </radialGradient>
+                  </defs>
+                  <path d="M20 0 C20 50 45 60 60 78 C75 60 100 50 100 0" fill="none" stroke="url(#dj-cord)" stroke-width="2.2" stroke-linecap="round" />
+                  <g class="jewel-body">
+                    <circle cx="60" cy="102" r="34" fill="url(#dj-gold)" />
+                    <circle cx="60" cy="102" r="26" fill="#fff7f8" opacity="0.9" />
+                    <circle cx="60" cy="102" r="20" fill="url(#dj-gem)" />
+                    <ellipse cx="52" cy="94" rx="7" ry="4" fill="#fff" opacity="0.7" transform="rotate(-30 52 94)" />
+                  </g>
+                </svg>
+                <div class="jewel-taps">
+                  <span></span><span></span><span></span>
+                </div>
+                <p class="jewel-label">Toque 3 vezes</p>
+              </div>
+              <div class="demo-link" aria-hidden="true"><b></b></div>
+              <div class="phone" aria-hidden="true">
+                <div class="phone-notch"></div>
+                <div class="phone-screen">
+                  <div class="ps-idle">
+                    <p class="ps-brand">ProtecHer</p>
+                    <div class="ps-shield">
+                      <svg viewBox="0 0 24 24" width="38" height="38"><path d="M12 2.5 4.5 5.6v5.7c0 4.6 3.1 8.6 7.5 10.2 4.4-1.6 7.5-5.6 7.5-10.2V5.6L12 2.5Z" fill="#fff" opacity="0.95"/><path d="m8.6 12.1 2.4 2.4 4.5-4.7" fill="none" stroke="#d98895" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </div>
+                    <p class="ps-status"><i></i>Joia conectada</p>
+                    <p class="ps-sub">Tudo tranquilo por aqui</p>
+                  </div>
+                  <div class="ps-map">
+                    <svg viewBox="0 0 240 420" preserveAspectRatio="xMidYMid slice">
+                      <rect width="240" height="420" fill="#f7ede9" />
+                      <g fill="#fff">
+                        <rect x="14" y="20" width="62" height="70" rx="8" /><rect x="96" y="20" width="58" height="44" rx="8" /><rect x="174" y="20" width="56" height="70" rx="8" />
+                        <rect x="14" y="116" width="62" height="56" rx="8" /><rect x="96" y="88" width="58" height="84" rx="8" /><rect x="174" y="116" width="56" height="56" rx="8" />
+                        <rect x="14" y="198" width="62" height="86" rx="8" /><rect x="96" y="198" width="58" height="52" rx="8" /><rect x="174" y="198" width="56" height="86" rx="8" />
+                        <rect x="14" y="310" width="62" height="90" rx="8" /><rect x="96" y="276" width="58" height="124" rx="8" /><rect x="174" y="310" width="56" height="90" rx="8" />
+                      </g>
+                      <rect x="96" y="276" width="58" height="124" rx="8" fill="#e6efe2" />
+                      <path id="demo-route" d="M85 262 V214 H165 V160 H85 V120 H165 V98" fill="none" stroke="#d98895" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 9" />
+                      <path id="demo-trail" d="M85 262 V214 H165 V160 H85 V120 H165 V98" fill="none" stroke="#d98895" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+                      <g id="demo-pin">
+                        <circle class="pin-pulse" r="10" fill="#d98895" opacity="0.35" />
+                        <circle class="pin-pulse pin-pulse-2" r="10" fill="#d98895" opacity="0.35" />
+                        <circle r="8" fill="#fff" />
+                        <circle r="5.2" fill="#c9707f" />
+                      </g>
+                    </svg>
+                    <span class="ps-chip"><i></i><em data-chip>Localização enviada</em></span>
+                  </div>
+                  <div class="ps-banner">
+                    <span class="banner-dot"></span>
+                    <div><strong>Alerta recebido</strong><small>Enviando localização…</small></div>
+                  </div>
+                  <div class="ps-sheet">
+                    <p class="sheet-title">Compartilhando com contatos de confiança</p>
+                    <ul>
+                      <li><span class="av">M</span>Mãe<svg viewBox="0 0 20 20" width="16" height="16"><path d="m4.5 10.5 3.6 3.6 7.4-7.6" fill="none" stroke="#c9707f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></li>
+                      <li><span class="av">A</span>Amiga<svg viewBox="0 0 20 20" width="16" height="16"><path d="m4.5 10.5 3.6 3.6 7.4-7.6" fill="none" stroke="#c9707f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <ol class="demo-steps">
+              <li data-s="1"><span>1</span>Toque na joia</li>
+              <li data-s="2"><span>2</span>App recebe o alerta</li>
+              <li data-s="3"><span>3</span>Localização enviada</li>
+              <li data-s="4"><span>4</span>Acompanhamento ao vivo</li>
+            </ol>
+            <div class="demo-controls">
+              <button type="button" class="btn btn-primary demo-btn" data-demo-play>Simular alerta</button>
+              <p class="demo-caption" data-demo-caption aria-live="polite">Veja o que acontece quando a joia é acionada.</p>
+              <p class="demo-note">Demonstração ilustrativa. Nenhum alerta real é enviado.</p>
+            </div>
+          </div>
+        </div>
+      </section>
       <section id="como-funciona" class="como-funciona">
         <div class="container">
           <header class="section-header">

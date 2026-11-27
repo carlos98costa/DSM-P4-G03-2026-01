@@ -137,3 +137,134 @@
     onParallax();
   });
 })();
+
+// Demo interativa do fluxo SOS (seção #demo)
+(() => {
+  document.addEventListener("DOMContentLoaded", () => {
+    const demo = document.querySelector("[data-demo]");
+    if (!demo) return;
+
+    const btn = demo.querySelector("[data-demo-play]");
+    const caption = demo.querySelector("[data-demo-caption]");
+    const chip = demo.querySelector("[data-chip]");
+    const taps = demo.querySelectorAll(".jewel-taps span");
+    const stepItems = demo.querySelectorAll(".demo-steps li");
+    const route = demo.querySelector("#demo-route");
+    const trail = demo.querySelector("#demo-trail");
+    const pin = demo.querySelector("#demo-pin");
+    // ?animar força as animações mesmo com "reduzir movimento" ativo no sistema
+    const forceMotion = new URLSearchParams(location.search).has("animar");
+    if (forceMotion) demo.classList.add("force-motion");
+    const reduce =
+      !forceMotion &&
+      !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+
+    const captions = [
+      "Veja o que acontece quando a joia é acionada.",
+      "Três toques discretos na joia.",
+      "O sinal chega ao celular e o app registra o alerta.",
+      "A localização é enviada aos contatos de confiança.",
+      "Seus contatos acompanham o trajeto em tempo real.",
+    ];
+
+    const total = route ? route.getTotalLength() : 0;
+    let timers = [];
+    let raf = 0;
+    let played = false;
+
+    function later(fn, ms) {
+      timers.push(setTimeout(fn, ms));
+    }
+
+    function placePin(t) {
+      if (!route || !pin) return;
+      const p = route.getPointAtLength(total * t);
+      pin.setAttribute("transform", `translate(${p.x} ${p.y})`);
+      if (trail) {
+        trail.style.strokeDasharray = `${total * t} ${total}`;
+      }
+    }
+
+    function setStep(n) {
+      demo.dataset.step = String(n);
+      if (caption) caption.textContent = captions[n];
+      stepItems.forEach((li) => {
+        const s = Number(li.dataset.s);
+        li.classList.toggle("done", s < n);
+        li.classList.toggle("current", s === n);
+      });
+      if (chip) chip.textContent = n >= 4 ? "Ao vivo" : "Localização enviada";
+    }
+
+    function tapSequence() {
+      taps.forEach((d) => d.classList.remove("on"));
+      [100, 700, 1300].forEach((ms, i) =>
+        later(() => taps[i]?.classList.add("on"), ms),
+      );
+    }
+
+    function track(duration) {
+      cancelAnimationFrame(raf);
+      if (reduce) {
+        placePin(1);
+        return;
+      }
+      const start = performance.now();
+      const tick = (now) => {
+        const t = Math.min((now - start) / duration, 1);
+        const eased = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+        placePin(eased);
+        if (t < 1) raf = requestAnimationFrame(tick);
+      };
+      raf = requestAnimationFrame(tick);
+    }
+
+    function reset() {
+      timers.forEach(clearTimeout);
+      timers = [];
+      cancelAnimationFrame(raf);
+      taps.forEach((d) => d.classList.remove("on"));
+      placePin(0);
+      setStep(0);
+    }
+
+    function play() {
+      reset();
+      played = true;
+      btn.disabled = true;
+      btn.textContent = "Simulando…";
+      // força reflow para reiniciar as animações CSS
+      void demo.offsetWidth;
+      setStep(1);
+      tapSequence();
+      later(() => setStep(2), 2000);
+      later(() => setStep(3), 3800);
+      later(() => {
+        setStep(4);
+        track(6500);
+      }, 5600);
+      later(() => {
+        btn.disabled = false;
+        btn.textContent = "Repetir simulação";
+      }, 8200);
+    }
+
+    btn.addEventListener("click", play);
+    placePin(0);
+    setStep(0);
+
+    // Inicia sozinha na primeira vez que a seção fica visível
+    if (!reduce && "IntersectionObserver" in window) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((e) => e.isIntersecting) && !played) {
+            io.disconnect();
+            later(play, 500);
+          }
+        },
+        { threshold: 0.55 },
+      );
+      io.observe(demo);
+    }
+  });
+})();
